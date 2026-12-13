@@ -1,0 +1,15 @@
+{
+  "name": "stripe-books-healthcheck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reconciles Stripe payouts, Stripe balance transactions and a bank statement, and reports what the books get wrong.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "node src/cli.ts",
+    "demo": "node src/cli.ts --payouts sample/payouts.csv --bank sample/bank.csv --balance sample/balance.csv",
+    "test": "node --test test/*.test.ts"
+  }
+}

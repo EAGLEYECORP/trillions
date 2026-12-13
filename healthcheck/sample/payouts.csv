@@ -1,0 +1,6 @@
+id,Amount,Currency,Arrival Date (UTC),Status
+po_001,"1,842.17",usd,2026-11-03,paid
+po_002,871.85,usd,2026-11-10,paid
+po_003,"2,165.10",usd,2026-11-17,paid
+po_004,417.23,usd,2026-11-24,paid
+po_005,300.00,usd,2026-11-26,failed
