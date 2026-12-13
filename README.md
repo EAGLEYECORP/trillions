@@ -1,12 +1,11 @@
-# Trillions
+# Trillions → Aether
 
-A one-person company built to compound toward a trillion-dollar outcome.
+**Aether is the trust layer of the AI economy.** When AI agents spend money for people and businesses, Aether keeps a signed, tamper-proof record of what they were asked to do, what they were allowed to do, and what they actually did. That record is what settles disputes, prices agent insurance and builds trust scores for agents.
 
-**Thesis:** start as the autonomous back office for Stripe-native small businesses, with books closed by AI agents 48 hours after month-end for $299 a month. Use that ledger to become their financial OS (bill pay, cards, treasury, credit). Then grow into the settlement network between businesses and their AI agents.
-
-- [`docs/STRATEGY.md`](docs/STRATEGY.md) has the ranked concepts, the deep dive, the 30–60 day MVP, the revenue path, risks, the Day 1–7 plan and landing page copy.
-- [`healthcheck/`](healthcheck/) is the first code: the Stripe Books Health Check, which reconciles Stripe payouts with the bank and shows what the books get wrong.
+- [`docs/AETHER.md`](docs/AETHER.md): the current plan, with the research behind it (Dec 2026), the steps to $1T and the next 14 days.
+- [`aether/`](aether/): the SDK, v0.1. Mandates, signed records, a witness, verification and dispute evidence.
+- [`docs/STRATEGY.md`](docs/STRATEGY.md) and [`healthcheck/`](healthcheck/): the earlier bookkeeping plan and its first tool, kept for reference.
 
 ```bash
-cd healthcheck && npm run demo
+cd aether && npm run demo && npm test
 ```

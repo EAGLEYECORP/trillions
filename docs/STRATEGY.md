@@ -1,5 +1,7 @@
 # Trillions — Strategy
 
+> **Superseded on 2026-12-13 by [AETHER.md](AETHER.md).** Research showed AI bookkeeping is now crowded. This plan is kept for reference.
+
 > Goal: the first company to reach a $1T valuation with one person running it for as long as possible.
 > This document is meant to be acted on. Every section ends in something you can do.
 

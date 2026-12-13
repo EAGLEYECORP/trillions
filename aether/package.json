@@ -1,0 +1,17 @@
+{
+  "name": "@aether/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tamper-proof records of what an AI agent was asked, what it was allowed to do, and what it did with someone's money.",
+  "main": "src/index.ts",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "demo": "node examples/travel-agent.ts",
+    "test": "node --test test/*.test.ts",
+    "verify": "node src/cli.ts verify",
+    "evidence": "node src/cli.ts evidence"
+  }
+}
