@@ -1,0 +1,21 @@
+{
+  "name": "agent-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared engine for building AI agents and agent teams for client companies.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "demo": "node examples/offline-demo.ts",
+    "test": "node --test test/*.test.ts",
+    "run-agent": "node src/cli.ts run",
+    "eval": "node src/cli.ts eval",
+    "prompt": "node src/cli.ts prompt",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

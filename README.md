@@ -1,11 +1,11 @@
-# Trillions → Aether
+# Trillions: AI agents for companies
 
-**Aether is the trust layer of the AI economy.** When AI agents spend money for people and businesses, Aether keeps a signed, tamper-proof record of what they were asked to do, what they were allowed to do, and what they actually did. That record is what settles disputes, prices agent insurance and builds trust scores for agents.
+**A client company does X. We build the AI agent, or the team of agents, that does X with them.**
 
-- [`docs/AETHER.md`](docs/AETHER.md): the current plan, with the research behind it (Dec 2026), the steps to $1T and the next 14 days.
-- [`aether/`](aether/): the SDK, v0.1. Mandates, signed records, a witness, verification and dispute evidence.
-- [`docs/STRATEGY.md`](docs/STRATEGY.md) and [`healthcheck/`](healthcheck/): the earlier bookkeeping plan and its first tool, kept for reference.
+- [`engine/`](engine/): the shared engine. One blueprint file per client describes its agents, tools, approval rules and tests. Includes an example client (an HVAC company with a four-agent team) and a demo that runs without an API key.
+- [`docs/PLAYBOOK.md`](docs/PLAYBOOK.md): the offer, pricing, the client intake questions, delivery steps and who to sell to first.
+- [`archive/`](archive/): earlier ideas (bookkeeping, Aether), kept for reference.
 
 ```bash
-cd aether && npm run demo && npm test
+cd engine && npm install && npm run demo && npm test
 ```

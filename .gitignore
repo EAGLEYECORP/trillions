@@ -1,4 +1,5 @@
 node_modules/
 .DS_Store
 *.local.csv
-aether/examples/record.json
+archive/aether/examples/record.json
+*.jsonl
