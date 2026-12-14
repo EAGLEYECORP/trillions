@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trillions — AI agents that do the work your team repeats</title>
+<meta name="description" content="We build AI agents and agent teams for companies. They work inside your tools, a person approves anything risky, and you pay for results.">
+<style>
+  :root {
+    --ink: #14161a; --muted: #5b6270; --line: #e4e6ea; --bg: #fbfaf8; --card: #ffffff;
+    --accent: #1f5eff; --accent-ink: #ffffff; --ok: #12805c; --warn: #b7791f;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(251,250,248,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 700; letter-spacing: -.02em; font-size: 18px; text-decoration: none; }
+  .brand span { color: var(--accent); }
+  nav a { margin-left: 24px; text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(31,94,255,.25); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn.ghost:hover { box-shadow: none; border-color: var(--ink); }
+  nav .btn { margin-left: 24px; padding: 9px 16px; color: var(--accent-ink); }
+
+  .hero { padding-top: 88px; padding-bottom: 56px; }
+  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+  h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.04; letter-spacing: -.035em; margin: 14px 0 20px; max-width: 15ch; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 58ch; margin: 0 0 32px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .proof { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 44px; color: var(--muted); font-size: 14px; }
+  .proof b { color: var(--ink); display: block; font-size: 15px; }
+
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.025em; line-height: 1.1; margin: 0 0 12px; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 60ch; margin: 0 0 40px; }
+  .grid { display: grid; gap: 20px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .step { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 10px; display: block; }
+
+  /* Demo terminal */
+  .demo { display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: start; }
+  .team { list-style: none; padding: 0; margin: 0 0 24px; }
+  .team li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+  .team li:last-child { border-bottom: 0; }
+  .tag { font-family: var(--mono); font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eef2ff; color: var(--accent); height: fit-content; white-space: nowrap; }
+  .tag.lead { background: var(--ink); color: #fff; }
+  .term { background: #0f1115; color: #d7dae0; border-radius: 14px; padding: 18px 20px; font-family: var(--mono); font-size: 13px; line-height: 1.7; min-height: 420px; box-shadow: 0 20px 50px rgba(15,17,21,.18); overflow: hidden; }
+  .term .bar { display: flex; gap: 6px; margin-bottom: 14px; }
+  .term .bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a2e37; display: block; }
+  .term .line { opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease; white-space: pre-wrap; word-break: break-word; }
+  .term .line.show { opacity: 1; transform: none; }
+  .t-agent { color: #8fb3ff; } .t-tool { color: #9aa3b2; } .t-ok { color: #5fd3a2; } .t-wait { color: #f2c46d; } .t-final { color: #fff; }
+  .replay { margin-top: 12px; font-size: 14px; }
+
+  /* Pricing */
+  .price { font-size: 32px; font-weight: 700; letter-spacing: -.02em; margin: 6px 0 4px; }
+  .price small { font-size: 15px; color: var(--muted); font-weight: 500; }
+  .card ul { padding-left: 18px; margin: 16px 0 0; color: var(--muted); font-size: 15px; }
+  .card li { margin: 6px 0; }
+  .card.feature { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31,94,255,.08); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { border: 1px solid var(--line); background: var(--card); padding: 10px 14px; border-radius: 999px; font-size: 15px; }
+
+  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--muted); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 10px 0 0; max-width: 70ch; }
+
+  .final { text-align: center; padding: 96px 0; }
+  .final .sub { margin: 0 auto 28px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .g3, .g2, .demo { grid-template-columns: 1fr; }
+    nav a:not(.btn) { display: none; }
+    .hero { padding-top: 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .term .line { transition: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">Trillions<span>.</span></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#demo">Demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="#contact">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">AI agents for companies</div>
+    <h1>Your team's busywork, done by AI agents.</h1>
+    <p class="lede">Tell us the job your team repeats every day. We build the AI agent, or a whole team of agents, that does it with you: inside the tools you already use, with a person approving anything risky. You pay for results, not hours.</p>
+    <div class="cta-row">
+      <a class="btn" href="#contact">Book a free discovery call</a>
+      <a class="btn ghost" href="#demo">Watch a demo</a>
+    </div>
+    <div class="proof">
+      <div><b>Live in 2–3 weeks</b>One job automated, on real work</div>
+      <div><b>A human in charge</b>Risky actions wait for approval</div>
+      <div><b>Every step logged</b>See exactly what each agent did</div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">We start with the job that eats the most hours, and we prove it works on your real examples before anything goes live.</p>
+      <div class="grid g3">
+        <div class="card"><span class="step">01 · Discover</span><h3>Find the job</h3><p>A 45-minute call: what you do, which task your team repeats all day, and what must never go wrong. We collect your last real examples.</p></div>
+        <div class="card"><span class="step">02 · Build</span><h3>Build and test the agents</h3><p>We connect the agents to your email, CRM, calendar or accounting tools, then test them against your real examples until they pass.</p></div>
+        <div class="card"><span class="step">03 · Run</span><h3>Go live, safely</h3><p>The agents work live while a person approves anything that sends, pays or commits. We loosen approvals only once the record proves it is safe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap demo">
+      <div>
+        <h2>A team of agents, handling a real request</h2>
+        <p class="sub" style="margin-bottom:24px">Example: a heating and AC company. One customer email comes in, and four agents split the work the way a front office would.</p>
+        <ul class="team">
+          <li><span class="tag lead">lead</span><div><b>Front desk</b>: reads every message, finds the customer, routes the work, and writes the reply</div></li>
+          <li><span class="tag">agent</span><div><b>Scheduler</b>: books visits into open technician slots</div></li>
+          <li><span class="tag">agent</span><div><b>Estimator</b>: prices jobs from the official price list only</div></li>
+          <li><span class="tag">agent</span><div><b>Support</b>: answers questions from the company's own help docs</div></li>
+        </ul>
+        <p class="sub" style="font-size:15px;margin:0">Rules this company set: any quote over $2,000 and every customer email need a manager's OK first.</p>
+      </div>
+      <div>
+        <div class="term" id="term" aria-live="polite" role="log" aria-label="Agent activity">
+          <div class="bar"><i></i><i></i><i></i></div>
+        </div>
+        <button class="btn ghost replay" id="replay" type="button">↻ Replay</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What we automate</h2>
+      <p class="sub">Any repeated, rules-based job where a person is drowning in it. A few examples:</p>
+      <div class="chips">
+        <span class="chip">Inbound leads and booking</span>
+        <span class="chip">Quotes and estimates</span>
+        <span class="chip">Customer support tickets</span>
+        <span class="chip">Returns and order problems</span>
+        <span class="chip">Appointment reminders</span>
+        <span class="chip">Insurance and claims paperwork</span>
+        <span class="chip">Document intake</span>
+        <span class="chip">Chasing clients for missing items</span>
+        <span class="chip">Invoice processing</span>
+        <span class="chip">Candidate screening and scheduling</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Pricing</h2>
+      <p class="sub">Start with one job. Expand when the numbers prove it. Wherever the result can be counted, you pay per result.</p>
+      <div class="grid g3">
+        <div class="card">
+          <h3>Pilot</h3>
+          <div class="price">$5,000 <small>setup</small></div>
+          <p>One agent doing one job, live in 2–3 weeks.</p>
+          <ul><li>Discovery and build</li><li>Tested on your real examples</li><li>Approvals on every risky action</li></ul>
+        </div>
+        <div class="card feature">
+          <h3>Team</h3>
+          <div class="price">$10k–25k <small>setup</small></div>
+          <p>Two to five agents working together on one workflow.</p>
+          <ul><li>Intake → specialists → reply</li><li>Connected to your systems</li><li>Full log of every action</li></ul>
+        </div>
+        <div class="card">
+          <h3>Run</h3>
+          <div class="price">From $1,000 <small>/ month</small></div>
+          <p>Or a fee per result: per ticket solved, lead qualified, quote sent.</p>
+          <ul><li>Hosting and monitoring</li><li>Monthly results report</li><li>Fixes and improvements</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Can an AI agent really be trusted with customers?</summary><p>Only with guardrails, which is how we build them. Agents can only use the tools we give them, they can't invent prices or policies, and anything that sends, pays, deletes or commits waits for a person's approval until the record shows it is safe. Every step is logged.</p></details>
+      <details><summary>Do we have to change our software?</summary><p>No. Agents work inside what you already use (email, CRM, calendar, accounting, spreadsheets), with the narrowest access possible: read-only first, with writes behind approval.</p></details>
+      <details><summary>What happens when an agent gets something wrong?</summary><p>It's caught at the approval step or in the log. We fix it and add it to the agent's test cases, so the same mistake can't come back unnoticed after a later change.</p></details>
+      <details><summary>How fast will we see results?</summary><p>A pilot goes live on real work in 2–3 weeks. Each month we report the numbers we agreed on at the start: hours saved, response time, tickets closed.</p></details>
+      <details><summary>Which AI do you use?</summary><p>We build on Anthropic's Claude models. Your data is used to do your work, not to train public models.</p></details>
+    </div>
+  </section>
+
+  <section id="contact" class="final">
+    <div class="wrap">
+      <h2>What does your team repeat every day?</h2>
+      <p class="sub">Tell us in one email. We'll reply with whether an agent can do it, how we'd build it, and what it would cost.</p>
+      <a class="btn" id="contact-btn" href="#">Email us about your workflow</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Trillions. AI agents for companies.</span>
+    <span>Built with Claude</span>
+  </div>
+</footer>
+
+<script>
+  // Contact address: set this one value.
+  const CONTACT_EMAIL = "hello@example.com";
+  const subject = encodeURIComponent("Automating a workflow at our company");
+  const body = encodeURIComponent("Our company does: \nThe job we repeat every day: \nTools we use: \n");
+  document.getElementById("contact-btn").href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Demo replay: a real trace from the agent engine's offline demo.
+  const trace = [
+    ["t-agent", "▶ front desk: New email from Sam: \"How much to replace our old AC with a heat pump?\""],
+    ["t-tool", "  → find_customer  sam@example.com   ✓ Sam Lee · AC from 2004"],
+    ["t-agent", "  ▶ estimator: Quote a heat pump for Sam, include removing the old AC"],
+    ["t-tool", "    → get_price  \"heat pump\"        ✓ 3-ton, installed · $8,900"],
+    ["t-tool", "    → get_price  \"old AC removal\"   ✓ $350"],
+    ["t-tool", "    → create_quote  2 items · $9,250"],
+    ["t-wait", "      ⏸ needs approval: quote is over the $2,000 limit"],
+    ["t-ok", "      ✅ approved by manager"],
+    ["t-ok", "  ■ estimator done: quote Q-1001, $9,250"],
+    ["t-tool", "  → send_email  to Sam · \"Your heat pump quote\""],
+    ["t-wait", "    ⏸ needs approval: every customer email, during the pilot"],
+    ["t-ok", "    ✅ approved by manager"],
+    ["t-ok", "■ front desk done"],
+    ["t-final", "\nReport: Sam asked for a heat pump price. Quote Q-1001 ($9,250) was approved and emailed. Rebate info included."],
+  ];
+  const term = document.getElementById("term");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timers = [];
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    term.querySelectorAll(".line").forEach((n) => n.remove());
+    trace.forEach(([cls, text], i) => {
+      const el = document.createElement("div");
+      el.className = `line ${cls}`;
+      el.textContent = text;
+      term.appendChild(el);
+      timers.push(setTimeout(() => el.classList.add("show"), reduce ? 0 : 450 + i * 520));
+    });
+  }
+  document.getElementById("replay").addEventListener("click", play);
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { play(); io.disconnect(); }
+  }, { threshold: 0.3 });
+  io.observe(term);
+</script>
+</body>
+</html>
