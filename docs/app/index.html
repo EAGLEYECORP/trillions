@@ -66,7 +66,7 @@
   .muted { color: var(--muted); }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   td { padding: 5px 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
-  td:last-child { text-align: right; }
+  td:last-child { text-align: right; white-space: nowrap; padding-left: 8px; }
   .banner { margin: 16px 24px 0; padding: 12px 16px; border-radius: 12px; background: #eef2ff; color: #213a8f; font-size: 13.5px; display: none; }
   .banner.show { display: block; }
   .banner b { color: #14256b; }
@@ -81,15 +81,16 @@
   <a class="brand" href="../">Trillions <span>/ Agent Desk</span></a>
   <span class="client" id="clientName"></span>
   <span class="spacer"></span>
-  <span class="pill" id="modelStatus">checking AI…</span>
+  <span class="pill" id="modelStatus">…</span>
   <select id="modelSelect" aria-label="Model">
-    <option value="claude">Claude (online, any device)</option>
-    <option value="chrome">Chrome AI (on this device)</option>
-    <option value="demo">Demo (scripted replies)</option>
+    <option value="claude" data-i18n="model_claude"></option>
+    <option value="chrome" data-i18n="model_chrome"></option>
+    <option value="demo" data-i18n="model_demo"></option>
   </select>
-  <button id="downloadBtn" hidden>Turn on Chrome AI</button>
-  <button id="keyBtn">Claude API key</button>
-  <button id="settingsBtn">Company data</button>
+  <button id="downloadBtn" hidden data-i18n="turnOnChrome"></button>
+  <button id="signInBtn" data-i18n="signIn"></button>
+  <button id="settingsBtn" data-i18n="companyData"></button>
+  <button id="langBtn"></button>
 </header>
 
 <div class="banner" id="banner"></div>
@@ -97,68 +98,65 @@
 <main>
   <div>
     <section class="panel stack">
-      <h2>New customer message</h2>
-      <input id="from" placeholder="Customer email" value="dana@example.com" autocomplete="off">
-      <textarea id="text" rows="4" placeholder="Paste the customer's email or form message"></textarea>
-      <div class="samples" aria-label="Samples">
-        <button data-from="dana@example.com" data-text="Our furnace died last night and it's 28 degrees out. Kids are freezing. Help!">No heat</button>
-        <button data-from="sam@example.com" data-text="How much to replace our old AC with a heat pump?">Heat pump price</button>
-        <button data-from="dana@example.com" data-text="How often should I change my furnace filter?">Filter question</button>
-      </div>
-      <div class="row"><button class="primary" id="sendBtn">Hand to agents</button><span class="muted" id="queueNote"></span></div>
+      <h2 data-i18n="newMessage"></h2>
+      <input id="from" data-i18n-ph="fromPh" autocomplete="off">
+      <textarea id="text" rows="4" data-i18n-ph="textPh"></textarea>
+      <div class="samples" id="samples"></div>
+      <div class="row"><button class="primary" id="sendBtn" data-i18n="handOff"></button><span class="muted" id="queueNote"></span></div>
     </section>
     <section class="panel">
-      <h2>Inbox</h2>
+      <h2 data-i18n="inbox"></h2>
       <div id="inbox"></div>
     </section>
   </div>
 
   <section class="panel">
-    <h2>What the agents did <span class="muted" id="traceTitle" style="text-transform:none;letter-spacing:0"></span></h2>
-    <div class="trace" id="trace"><p class="empty">Hand a customer message to the agents, or pick one from the inbox.</p></div>
+    <h2><span data-i18n="whatDid"></span> <span class="muted" id="traceTitle" style="text-transform:none;letter-spacing:0"></span></h2>
+    <div class="trace" id="trace"></div>
   </section>
 
   <div>
     <section class="panel">
-      <h2>Needs your approval <span class="count" id="apprCount" hidden></span></h2>
-      <div id="approvals"><p class="empty">Nothing waiting. Emails and big quotes stop here before anything happens.</p></div>
+      <h2><span data-i18n="needsApproval"></span> <span class="count" id="apprCount" hidden></span></h2>
+      <div id="approvals"></div>
     </section>
     <section class="panel">
-      <h2>Outbox</h2>
+      <h2 data-i18n="outbox"></h2>
       <div id="outbox"></div>
     </section>
     <section class="panel">
-      <h2>Calendar</h2>
+      <h2 data-i18n="calendar"></h2>
       <div id="calendar"></div>
     </section>
     <section class="panel">
-      <h2>Quotes</h2>
+      <h2 data-i18n="quotes"></h2>
       <div id="quotes"></div>
     </section>
   </div>
 </main>
 
 <dialog id="settings">
-  <h2 style="margin-bottom:6px">Company data</h2>
-  <p class="muted" style="margin-top:0">Everything the agents know: the company, its rules, customers, calendar, price list and help articles. Edit it for your company. It stays in this browser.</p>
+  <h2 style="margin-bottom:6px" data-i18n="dataTitle"></h2>
+  <p class="muted" style="margin-top:0" data-i18n="dataHelp"></p>
   <textarea id="dataJson" spellcheck="false"></textarea>
   <p class="err" id="dataErr"></p>
   <div class="row">
-    <button class="primary" id="saveData">Save</button>
-    <button id="exportData">Download backup</button>
-    <label class="row" style="gap:6px"><button id="importBtn" type="button">Load backup</button><input type="file" id="importFile" accept="application/json" hidden></label>
+    <button class="primary" id="saveData" data-i18n="save"></button>
+    <button id="exportData" data-i18n="download"></button>
+    <button id="importBtn" type="button" data-i18n="load"></button><input type="file" id="importFile" accept="application/json" hidden>
     <span class="spacer"></span>
-    <button class="bad" id="resetData">Reset to sample company</button>
-    <button id="closeSettings">Close</button>
+    <button class="bad" id="resetData" data-i18n="reset"></button>
+    <button id="closeSettings" data-i18n="close"></button>
   </div>
 </dialog>
 
-<dialog id="keyDlg" style="width:min(560px,94vw)">
-  <h2 style="margin-bottom:6px">Connect Claude</h2>
-  <p class="muted" style="margin-top:0">Paste an Anthropic API key to run the agents online, on any computer or phone. Get one at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> and set a monthly spend limit there. The key is saved in this browser only and is sent only to Anthropic.</p>
-  <input id="keyInput" type="password" placeholder="sk-ant-..." style="width:100%" autocomplete="off">
-  <p class="err" id="keyErr"></p>
-  <div class="row"><button class="primary" id="keySave">Save and test</button><button id="keyRemove" class="bad">Remove key</button><span class="spacer"></span><button id="keyClose">Close</button></div>
+<dialog id="signInDlg" style="width:min(520px,94vw)">
+  <h2 style="margin-bottom:6px" data-i18n="signInTitle"></h2>
+  <p class="muted" style="margin-top:0" data-i18n="signInHelp"></p>
+  <input id="codeInput" type="password" data-i18n-ph="codePh" style="width:100%" autocomplete="off">
+  <p class="err" id="codeErr"></p>
+  <p class="muted" id="usageNote"></p>
+  <div class="row"><button class="primary" id="codeSave" data-i18n="signInBtn"></button><button class="bad" id="signOut" data-i18n="signOut"></button><span class="spacer"></span><button id="codeClose" data-i18n="close"></button></div>
 </dialog>
 
 <script type="module" src="app.js"></script>
