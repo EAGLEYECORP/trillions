@@ -242,7 +242,7 @@
   document.getElementById("contact-btn").href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // Demo replay: a real trace from the agent engine's offline demo.
+  // Demo replay: a real trace from the agents' offline demo (agents/examples/offline-demo.ts).
   const trace = [
     ["t-agent", "▶ front desk: New email from Sam: \"How much to replace our old AC with a heat pump?\""],
     ["t-tool", "  → find_customer  sam@example.com   ✓ Sam Lee · AC from 2004"],

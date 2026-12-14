@@ -3,3 +3,5 @@ node_modules/
 *.local.csv
 archive/aether/examples/record.json
 *.jsonl
+.mastra/
+runs.jsonl

@@ -24,7 +24,7 @@ Charge per result wherever the result can be counted. Then the faster our agents
 7. **What does success look like in numbers?** (hours saved, response time, tickets closed) That number is what we report and bill on.
 
 ## Delivery steps
-1. **Day 1–2:** Write the blueprint: company, agents, tools, policies, approvals.
+1. **Day 1–2:** Set up the client folder in `agents/src/clients/`: company brief, agents, tools, policies, approvals.
 2. **Day 2–4:** Turn the intake examples into 10–20 evals, including cases that should be refused or escalated.
 3. **Day 3–7:** Connect tools to the client's systems with the narrowest access possible: read-only first, writes behind approval.
 4. **Week 2:** Pilot on live work with every outgoing action approved by a person. Fix every miss and add it as an eval.
@@ -40,6 +40,6 @@ Any business with a repeated, rules-based job and a person drowning in it. Good 
 - **Recruiting agencies:** screening, scheduling interviews.
 
 ## How this grows
-1. **Studio:** custom agents for many clients, all on one engine. Cash now.
+1. **Studio:** custom agents for many clients, all on one stack (Mastra + our client template). Cash now.
 2. **Product:** when 3 clients in one industry need the same agent team, package it and sell it to the whole industry.
-3. **Platform:** open the engine, connectors and approval dashboard to other builders.
+3. **Platform:** open the client template, connectors and approval dashboard to other builders.

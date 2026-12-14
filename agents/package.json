@@ -1,0 +1,25 @@
+{
+  "name": "trillions-agents",
+  "version": "1.0.0",
+  "description": "AI agent teams for client companies, built on Mastra",
+  "scripts": {
+    "demo": "node examples/offline-demo.ts",
+    "test": "node --test test/*.test.ts",
+    "start": "node src/cli.ts run",
+    "eval": "node src/cli.ts eval",
+    "dev": "mastra dev",
+    "typecheck": "tsc -p ."
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@mastra/core": "^1.89.0",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "mastra": "^1.43.0",
+    "typescript": "^7.0.2"
+  }
+}

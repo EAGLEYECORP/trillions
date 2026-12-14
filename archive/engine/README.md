@@ -1,5 +1,7 @@
 # Agent Engine
 
+> Archived: replaced by [`agents/`](../../agents/), which runs the same client teams on Mastra.
+
 The shared engine behind every agent we build for a client. A client is described by one **blueprint** file: who the company is, its agents, their tools, which actions need a human's approval, and the tests. The engine does the rest.
 
 ```
