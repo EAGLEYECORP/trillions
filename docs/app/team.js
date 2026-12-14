@@ -175,7 +175,7 @@ function makeTools(db, ctx) {
   };
 }
 
-export function systemPrompt(agentId, db) {
+export function systemPrompt(agentId, db, usesTools = false) {
   const c = db.client;
   const tools = makeTools(db, {});
   const agent = AGENTS[agentId];
@@ -186,7 +186,7 @@ export function systemPrompt(agentId, db) {
     c.tone && `Tone: ${c.tone}`,
     c.policies?.length && `Company rules (never break these):\n${c.policies.map((p) => `- ${p}`).join("\n")}`,
     agent.role,
-    `Reply with JSON only: {"action": "<action>", "args": {...}}. One action per reply. After each action you get its result.
+    `${usesTools ? "Act by calling one tool at a time" : 'Reply with JSON only: {"action": "<action>", "args": {...}}. One action per reply'}. After each action you get its result.
 Never invent customers, prices, slots or facts: use the results.
 Actions:
 ${agent.tools.map((t) => `- ${t}: ${tools[t].help}`).join("\n")}
@@ -213,7 +213,7 @@ export async function runAgent(agentId, task, db, ctx, depth = 0) {
   const tools = makeTools(db, ctx);
   const agent = AGENTS[agentId];
   ctx.log({ type: "start", agent: agentId, text: task, depth });
-  const session = await ctx.model.start(agentId, systemPrompt(agentId, db), task);
+  const session = await ctx.model.start(agentId, systemPrompt(agentId, db, ctx.model.usesTools), task);
   let input = `Task: ${task}\n\nWhat is your first action?`;
 
   try {

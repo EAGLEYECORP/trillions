@@ -1,5 +1,5 @@
 import { DEFAULT_DATA, runAgent } from "./team.js";
-import { chromeModel, chromeStatus, createDemoModel, downloadChromeModel } from "./models.js";
+import { chromeModel, chromeStatus, createClaudeModel, createDemoModel, downloadChromeModel } from "./models.js";
 
 const KEY = "trillions-agent-desk-v1";
 const $ = (id) => document.getElementById(id);
@@ -24,34 +24,64 @@ function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
 
 // ---------- model ----------
 const demo = createDemoModel();
+const getKey = () => localStorage.getItem(KEY + ":anthropicKey") ?? "";
+const claude = createClaudeModel(getKey);
 let chromeState = "unsupported";
-const model = () => ($("modelSelect").value === "chrome" ? chromeModel : demo);
+const MODELS = { claude, chrome: chromeModel, demo };
+const model = () => MODELS[$("modelSelect").value] ?? demo;
+const MODEL_NAMES = { claude: "Claude", chrome: "Chrome AI", demo: "demo" };
 
 async function refreshModelStatus() {
   chromeState = await chromeStatus();
-  const pill = $("modelStatus"), opt = $("modelSelect").querySelector('[value="chrome"]');
-  const banner = $("banner");
-  $("downloadBtn").hidden = !(chromeState === "downloadable" || chromeState === "downloading");
-  opt.disabled = chromeState !== "available";
-  if (chromeState === "available") {
-    pill.textContent = "Chrome AI ready · runs on this device";
-    pill.className = "pill ok";
-    if (!localStorage.getItem(KEY + ":model")) $("modelSelect").value = "chrome";
-    banner.classList.remove("show");
-  } else {
-    $("modelSelect").value = "demo";
-    pill.className = "pill warn";
-    pill.textContent = chromeState === "downloadable" || chromeState === "downloading" ? "Chrome AI not downloaded yet" : "Demo mode";
-    banner.innerHTML = chromeState === "downloadable" || chromeState === "downloading"
-      ? `<b>One step left:</b> click <b>Turn on Chrome AI</b> to download Chrome's built-in model (one time, a few GB). Until then the samples run in demo mode.`
-      : `<b>Demo mode.</b> The three sample messages run with scripted AI replies; the tools, approvals and data are real. To handle any message, open this page in desktop Google Chrome 148 or newer on a computer with 16 GB RAM or a GPU with over 4 GB of memory, and 22 GB free disk.`;
-    banner.classList.add("show");
-  }
+  const hasKey = Boolean(getKey());
+  const sel = $("modelSelect"), pill = $("modelStatus"), banner = $("banner");
+  sel.querySelector('[value="claude"]').disabled = !hasKey;
+  sel.querySelector('[value="chrome"]').disabled = chromeState !== "available";
+  $("downloadBtn").hidden = hasKey || !(chromeState === "downloadable" || chromeState === "downloading");
+  $("keyBtn").textContent = hasKey ? "Claude connected" : "Connect Claude";
+
+  // Pick: the saved choice if usable, else Claude, else Chrome AI, else demo.
   const saved = localStorage.getItem(KEY + ":model");
-  if (saved && !$("modelSelect").querySelector(`[value="${saved}"]`).disabled) $("modelSelect").value = saved;
+  const usable = (v) => v && !sel.querySelector(`[value="${v}"]`)?.disabled;
+  sel.value = usable(saved) ? saved : hasKey ? "claude" : chromeState === "available" ? "chrome" : "demo";
+
+  const v = sel.value;
+  pill.className = v === "demo" ? "pill warn" : "pill ok";
+  pill.textContent = v === "claude" ? "Claude online" : v === "chrome" ? "Chrome AI · on this device" : "Demo mode";
+  if (v === "demo") {
+    banner.innerHTML = `<b>Demo mode.</b> The three sample messages run with scripted AI replies; the tools, approvals and data are real. To handle any message on any device, click <b>Connect Claude</b> and paste an Anthropic API key.`;
+    banner.classList.add("show");
+  } else {
+    banner.classList.remove("show");
+  }
 }
 
-$("modelSelect").addEventListener("change", (e) => localStorage.setItem(KEY + ":model", e.target.value));
+$("modelSelect").addEventListener("change", (e) => { localStorage.setItem(KEY + ":model", e.target.value); refreshModelStatus(); });
+
+// Claude key
+$("keyBtn").addEventListener("click", () => { $("keyInput").value = getKey(); $("keyErr").textContent = ""; $("keyDlg").showModal(); });
+$("keyClose").addEventListener("click", () => $("keyDlg").close());
+$("keyRemove").addEventListener("click", () => {
+  localStorage.removeItem(KEY + ":anthropicKey");
+  if (localStorage.getItem(KEY + ":model") === "claude") localStorage.removeItem(KEY + ":model");
+  $("keyDlg").close(); refreshModelStatus();
+});
+$("keySave").addEventListener("click", async () => {
+  const key = $("keyInput").value.trim();
+  if (!key) return;
+  const btn = $("keySave"); btn.disabled = true; $("keyErr").textContent = "Testing…";
+  try {
+    const { default: Anthropic } = await import("https://esm.sh/@anthropic-ai/sdk@1.20.0");
+    await new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true }).models.retrieve("claude-opus-5-5");
+    localStorage.setItem(KEY + ":anthropicKey", key);
+    localStorage.setItem(KEY + ":model", "claude");
+    $("keyErr").textContent = "";
+    $("keyDlg").close(); refreshModelStatus();
+  } catch (err) {
+    $("keyErr").textContent = `That key didn't work: ${err?.message ?? err}`;
+  }
+  btn.disabled = false;
+});
 $("downloadBtn").addEventListener("click", async () => {
   const btn = $("downloadBtn");
   btn.disabled = true;
@@ -183,7 +213,7 @@ function render() {
 
   // trace
   const sel = state.inbox.find((m) => m.id === state.selected);
-  $("traceTitle").textContent = sel ? `· ${sel.from}${sel.model ? ` · ${sel.model === "chrome" ? "Chrome AI" : "demo"}` : ""}` : "";
+  $("traceTitle").textContent = sel ? `· ${sel.from}${sel.model ? ` · ${MODEL_NAMES[sel.model] ?? sel.model}` : ""}` : "";
   $("trace").innerHTML = sel
     ? (sel.trace.map(eventLine).join("") || `<p class="empty">Waiting to start…</p>`) +
       (sel.status === "interrupted" || sel.status === "error" ? `<p><button data-rerun="${sel.id}">Run again</button></p>` : "")

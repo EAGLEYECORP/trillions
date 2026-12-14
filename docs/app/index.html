@@ -83,10 +83,12 @@
   <span class="spacer"></span>
   <span class="pill" id="modelStatus">checking AI…</span>
   <select id="modelSelect" aria-label="Model">
+    <option value="claude">Claude (online, any device)</option>
     <option value="chrome">Chrome AI (on this device)</option>
     <option value="demo">Demo (scripted replies)</option>
   </select>
   <button id="downloadBtn" hidden>Turn on Chrome AI</button>
+  <button id="keyBtn">Claude API key</button>
   <button id="settingsBtn">Company data</button>
 </header>
 
@@ -149,6 +151,14 @@
     <button class="bad" id="resetData">Reset to sample company</button>
     <button id="closeSettings">Close</button>
   </div>
+</dialog>
+
+<dialog id="keyDlg" style="width:min(560px,94vw)">
+  <h2 style="margin-bottom:6px">Connect Claude</h2>
+  <p class="muted" style="margin-top:0">Paste an Anthropic API key to run the agents online, on any computer or phone. Get one at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> and set a monthly spend limit there. The key is saved in this browser only and is sent only to Anthropic.</p>
+  <input id="keyInput" type="password" placeholder="sk-ant-..." style="width:100%" autocomplete="off">
+  <p class="err" id="keyErr"></p>
+  <div class="row"><button class="primary" id="keySave">Save and test</button><button id="keyRemove" class="bad">Remove key</button><span class="spacer"></span><button id="keyClose">Close</button></div>
 </dialog>
 
 <script type="module" src="app.js"></script>

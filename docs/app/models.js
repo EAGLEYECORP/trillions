@@ -48,6 +48,94 @@ export const chromeModel = {
 };
 
 // ---------------------------------------------------------------------------
+// Claude, online. Works on any device with internet. The business pastes its
+// own Anthropic API key; it is kept in this browser only and sent only to
+// api.anthropic.com. Each agent action is a Claude tool; the agent loop and
+// every rule stay in team.js.
+
+const SDK_URL = "https://esm.sh/@anthropic-ai/sdk@1.20.0";
+export const CLAUDE_MODEL = "claude-opus-5-5";
+
+export function createClaudeModel(getKey) {
+  let clientPromise = null;
+  const client = async () => {
+    const key = getKey();
+    if (!key) throw new Error("Add your Anthropic API key first (button: Claude API key).");
+    if (!clientPromise || clientPromise.key !== key) {
+      clientPromise = import(SDK_URL).then(({ default: Anthropic }) => new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true }));
+      clientPromise.key = key;
+    }
+    return clientPromise;
+  };
+
+  return {
+    id: "claude",
+    label: "Claude (online)",
+    usesTools: true,
+    async start(_agentId, system) {
+      const anthropic = await client();
+      // "- tool_name: what it does. args: {...}" lines from the instructions.
+      const helps = Object.fromEntries([...system.matchAll(/^- (\w+): (.+)$/gm)].map((m) => [m[1], m[2]]));
+      const messages = [];
+      let pending = []; // tool_use ids waiting for a result
+
+      return {
+        async next(input, schema) {
+          const actions = schema.properties.action.enum;
+          const tools = actions.map((name) => ({
+            name,
+            description: helps[name] ?? name,
+            input_schema: name === "finish"
+              ? { type: "object", properties: { answer: { type: "string" } }, required: ["answer"] }
+              : { type: "object" },
+          }));
+
+          if (pending.length) {
+            // Results go back in one message; only the first call was run.
+            messages.push({
+              role: "user",
+              content: pending.map((id, i) => ({
+                type: "tool_result",
+                tool_use_id: id,
+                content: i === 0 ? input : "Not run: do one action at a time.",
+              })),
+            });
+          } else {
+            messages.push({ role: "user", content: input });
+          }
+          pending = [];
+
+          const res = await anthropic.beta.messages.create({
+            model: CLAUDE_MODEL,
+            max_tokens: 16000,
+            system,
+            tools,
+            messages,
+            output_config: { effort: "medium" },
+            cache_control: { type: "ephemeral" },
+            betas: ["server-side-fallback-2026-07-01"],
+            fallbacks: "default",
+          });
+          messages.push({ role: "assistant", content: res.content }); // keep blocks unchanged
+
+          if (res.stop_reason === "refusal") {
+            return JSON.stringify({ action: "finish", args: { answer: "The AI declined this one. A person should handle it." } });
+          }
+          const calls = res.content.filter((b) => b.type === "tool_use");
+          if (!calls.length) {
+            const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+            return JSON.stringify({ action: "finish", args: { answer: text || "Done." } });
+          }
+          pending = calls.map((c) => c.id);
+          return JSON.stringify({ action: calls[0].name, args: calls[0].input ?? {} });
+        },
+        destroy() {},
+      };
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Demo model: each agent's script is a list of steps; a step may be a function
 // of the last tool result so the demo reacts to the real data.
 
@@ -120,7 +208,7 @@ const SCRIPTS = {
     frontdesk: [
       act("find_customer", { email }),
       act("send_email", { to: email, subject: "We got your message", body: "Hi, thanks for writing. A member of our team will get back to you today.\n\nNorthwind HVAC" }),
-      act("finish", { answer: "Not a sample scenario: acknowledged and left for a person. Turn on Chrome AI to handle any message." }),
+      act("finish", { answer: "Not a sample scenario: acknowledged and left for a person. Connect Claude to handle any message." }),
     ],
   }),
 };
