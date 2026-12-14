@@ -27,6 +27,10 @@
   .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(31,94,255,.25); }
   .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
   .btn.ghost:hover { box-shadow: none; border-color: var(--ink); }
+  .lang { margin-left: 24px; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--card); cursor: pointer; font: 600 13px var(--sans); vertical-align: middle; }
+  .lang span { padding: 4px 10px; border-radius: 999px; color: var(--muted); transition: background .15s ease, color .15s ease; }
+  .lang span.on { background: var(--ink); color: #fff; }
+  .lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   nav .btn { margin-left: 24px; padding: 9px 16px; color: var(--accent-ink); }
 
   .hero { padding-top: 88px; padding-bottom: 56px; }
@@ -88,6 +92,8 @@
   @media (max-width: 860px) {
     .g3, .g2, .demo { grid-template-columns: 1fr; }
     nav a:not(.btn) { display: none; }
+    .lang { margin-left: 0; }
+    nav .btn { margin-left: 12px; }
     .hero { padding-top: 56px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -102,40 +108,41 @@
   <div class="wrap">
     <a class="brand" href="#">Trillions<span>.</span></a>
     <nav>
-      <a href="#how">How it works</a>
-      <a href="#demo">Demo</a>
-      <a href="app/">Try it live</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn" href="#contact">Book a call</a>
+      <a data-t="0" href="#how">How it works</a>
+      <a data-t="1" href="#demo">Demo</a>
+      <a data-t="2" id="appLink" href="app/">Try it live</a>
+      <a data-t="3" href="#pricing">Pricing</a>
+      <a data-t="4" href="#faq">FAQ</a>
+      <button class="lang" id="langBtn" type="button" aria-label="Changer de langue / Switch language"><span data-l="en">EN</span><span data-l="fr">FR</span></button>
+      <a data-t="5" class="btn" href="#contact">Book a call</a>
     </nav>
   </div>
 </header>
 
 <main>
   <div class="wrap hero">
-    <div class="eyebrow">AI agents for companies</div>
-    <h1>Your team's busywork, done by AI agents.</h1>
-    <p class="lede">Tell us the job your team repeats every day. We build the AI agent, or a whole team of agents, that does it with you: inside the tools you already use, with a person approving anything risky. You pay for results, not hours.</p>
+    <div data-t="6" class="eyebrow">AI agents for companies</div>
+    <h1 data-t="7">Your team's busywork, done by AI agents.</h1>
+    <p data-t="8" class="lede">Tell us the job your team repeats every day. We build the AI agent, or a whole team of agents, that does it with you: inside the tools you already use, with a person approving anything risky. You pay for results, not hours.</p>
     <div class="cta-row">
-      <a class="btn" href="#contact">Book a free discovery call</a>
-      <a class="btn ghost" href="#demo">Watch a demo</a>
+      <a data-t="9" class="btn" href="#contact">Book a free discovery call</a>
+      <a data-t="10" class="btn ghost" href="#demo">Watch a demo</a>
     </div>
     <div class="proof">
-      <div><b>Live in 2–3 weeks</b>One job automated, on real work</div>
-      <div><b>A human in charge</b>Risky actions wait for approval</div>
-      <div><b>Every step logged</b>See exactly what each agent did</div>
+      <div data-t="11"><b>Live in 2–3 weeks</b>One job automated, on real work</div>
+      <div data-t="12"><b>A human in charge</b>Risky actions wait for approval</div>
+      <div data-t="13"><b>Every step logged</b>See exactly what each agent did</div>
     </div>
   </div>
 
   <section id="how">
     <div class="wrap">
-      <h2>How it works</h2>
-      <p class="sub">We start with the job that eats the most hours, and we prove it works on your real examples before anything goes live.</p>
+      <h2 data-t="0">How it works</h2>
+      <p data-t="14" class="sub">We start with the job that eats the most hours, and we prove it works on your real examples before anything goes live.</p>
       <div class="grid g3">
-        <div class="card"><span class="step">01 · Discover</span><h3>Find the job</h3><p>A 45-minute call: what you do, which task your team repeats all day, and what must never go wrong. We collect your last real examples.</p></div>
-        <div class="card"><span class="step">02 · Build</span><h3>Build and test the agents</h3><p>We connect the agents to your email, CRM, calendar or accounting tools, then test them against your real examples until they pass.</p></div>
-        <div class="card"><span class="step">03 · Run</span><h3>Go live, safely</h3><p>The agents work live while a person approves anything that sends, pays or commits. We loosen approvals only once the record proves it is safe.</p></div>
+        <div class="card"><span data-t="15" class="step">01 · Discover</span><h3 data-t="16">Find the job</h3><p data-t="17">A 45-minute call: what you do, which task your team repeats all day, and what must never go wrong. We collect your last real examples.</p></div>
+        <div class="card"><span data-t="18" class="step">02 · Build</span><h3 data-t="19">Build and test the agents</h3><p data-t="20">We connect the agents to your email, CRM, calendar or accounting tools, then test them against your real examples until they pass.</p></div>
+        <div class="card"><span data-t="21" class="step">03 · Run</span><h3 data-t="22">Go live, safely</h3><p data-t="23">The agents work live while a person approves anything that sends, pays or commits. We loosen approvals only once the record proves it is safe.</p></div>
       </div>
     </div>
   </section>
@@ -143,66 +150,66 @@
   <section id="demo">
     <div class="wrap demo">
       <div>
-        <h2>A team of agents, handling a real request</h2>
-        <p class="sub" style="margin-bottom:24px">Example: a heating and AC company. One customer email comes in, and four agents split the work the way a front office would.</p>
+        <h2 data-t="24">A team of agents, handling a real request</h2>
+        <p data-t="25" class="sub" style="margin-bottom:24px">Example: a heating and AC company. One customer email comes in, and four agents split the work the way a front office would.</p>
         <ul class="team">
-          <li><span class="tag lead">lead</span><div><b>Front desk</b>: reads every message, finds the customer, routes the work, and writes the reply</div></li>
-          <li><span class="tag">agent</span><div><b>Scheduler</b>: books visits into open technician slots</div></li>
-          <li><span class="tag">agent</span><div><b>Estimator</b>: prices jobs from the official price list only</div></li>
-          <li><span class="tag">agent</span><div><b>Support</b>: answers questions from the company's own help docs</div></li>
+          <li><span class="tag lead" data-lead>lead</span><div data-t="26"><b>Front desk</b>: reads every message, finds the customer, routes the work, and writes the reply</div></li>
+          <li><span class="tag">agent</span><div data-t="27"><b>Scheduler</b>: books visits into open technician slots</div></li>
+          <li><span class="tag">agent</span><div data-t="28"><b>Estimator</b>: prices jobs from the official price list only</div></li>
+          <li><span class="tag">agent</span><div data-t="29"><b>Support</b>: answers questions from the company's own help docs</div></li>
         </ul>
-        <p class="sub" style="font-size:15px;margin:0">Rules this company set: any quote over $2,000 and every customer email need a manager's OK first.</p>
+        <p data-t="30" class="sub" style="font-size:15px;margin:0">Rules this company set: any quote over $2,000 and every customer email need a manager's OK first.</p>
       </div>
       <div>
         <div class="term" id="term" aria-live="polite" role="log" aria-label="Agent activity">
           <div class="bar"><i></i><i></i><i></i></div>
         </div>
-        <button class="btn ghost replay" id="replay" type="button">↻ Replay</button>
+        <button data-t="31" class="btn ghost replay" id="replay" type="button">↻ Replay</button>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <h2>What we automate</h2>
-      <p class="sub">Any repeated, rules-based job where a person is drowning in it. A few examples:</p>
+      <h2 data-t="32">What we automate</h2>
+      <p data-t="33" class="sub">Any repeated, rules-based job where a person is drowning in it. A few examples:</p>
       <div class="chips">
-        <span class="chip">Inbound leads and booking</span>
-        <span class="chip">Quotes and estimates</span>
-        <span class="chip">Customer support tickets</span>
-        <span class="chip">Returns and order problems</span>
-        <span class="chip">Appointment reminders</span>
-        <span class="chip">Insurance and claims paperwork</span>
-        <span class="chip">Document intake</span>
-        <span class="chip">Chasing clients for missing items</span>
-        <span class="chip">Invoice processing</span>
-        <span class="chip">Candidate screening and scheduling</span>
+        <span data-t="34" class="chip">Inbound leads and booking</span>
+        <span data-t="35" class="chip">Quotes and estimates</span>
+        <span data-t="36" class="chip">Customer support tickets</span>
+        <span data-t="37" class="chip">Returns and order problems</span>
+        <span data-t="38" class="chip">Appointment reminders</span>
+        <span data-t="39" class="chip">Insurance and claims paperwork</span>
+        <span data-t="40" class="chip">Document intake</span>
+        <span data-t="41" class="chip">Chasing clients for missing items</span>
+        <span data-t="42" class="chip">Invoice processing</span>
+        <span data-t="43" class="chip">Candidate screening and scheduling</span>
       </div>
     </div>
   </section>
 
   <section id="pricing">
     <div class="wrap">
-      <h2>Pricing</h2>
-      <p class="sub">Start with one job. Expand when the numbers prove it. Wherever the result can be counted, you pay per result.</p>
+      <h2 data-t="3">Pricing</h2>
+      <p data-t="44" class="sub">Start with one job. Expand when the numbers prove it. Wherever the result can be counted, you pay per result.</p>
       <div class="grid g3">
         <div class="card">
-          <h3>Pilot</h3>
-          <div class="price">$5,000 <small>setup</small></div>
-          <p>One agent doing one job, live in 2–3 weeks.</p>
-          <ul><li>Discovery and build</li><li>Tested on your real examples</li><li>Approvals on every risky action</li></ul>
+          <h3 data-t="45">Pilot</h3>
+          <div data-t="46" class="price">$5,000 <small>setup</small></div>
+          <p data-t="47">One agent doing one job, live in 2–3 weeks.</p>
+          <ul><li data-t="48">Discovery and build</li><li data-t="49">Tested on your real examples</li><li data-t="50">Approvals on every risky action</li></ul>
         </div>
         <div class="card feature">
-          <h3>Team</h3>
-          <div class="price">$10k–25k <small>setup</small></div>
-          <p>Two to five agents working together on one workflow.</p>
-          <ul><li>Intake → specialists → reply</li><li>Connected to your systems</li><li>Full log of every action</li></ul>
+          <h3 data-t="51">Team</h3>
+          <div data-t="52" class="price">$10k–25k <small>setup</small></div>
+          <p data-t="53">Two to five agents working together on one workflow.</p>
+          <ul><li data-t="54">Intake → specialists → reply</li><li data-t="55">Connected to your systems</li><li data-t="56">Full log of every action</li></ul>
         </div>
         <div class="card">
-          <h3>Run</h3>
-          <div class="price">From $1,000 <small>/ month</small></div>
-          <p>Or a fee per result: per ticket solved, lead qualified, quote sent.</p>
-          <ul><li>Hosting and monitoring</li><li>Monthly results report</li><li>Fixes and improvements</li></ul>
+          <h3 data-t="57">Run</h3>
+          <div data-t="58" class="price">From $1,000 <small>/ month</small></div>
+          <p data-t="59">Or a fee per result: per ticket solved, lead qualified, quote sent.</p>
+          <ul><li data-t="60">Hosting and monitoring</li><li data-t="61">Monthly results report</li><li data-t="62">Fixes and improvements</li></ul>
         </div>
       </div>
     </div>
@@ -210,20 +217,20 @@
 
   <section id="faq">
     <div class="wrap">
-      <h2>Questions</h2>
-      <details><summary>Can an AI agent really be trusted with customers?</summary><p>Only with guardrails, which is how we build them. Agents can only use the tools we give them, they can't invent prices or policies, and anything that sends, pays, deletes or commits waits for a person's approval until the record shows it is safe. Every step is logged.</p></details>
-      <details><summary>Do we have to change our software?</summary><p>No. Agents work inside what you already use (email, CRM, calendar, accounting, spreadsheets), with the narrowest access possible: read-only first, with writes behind approval.</p></details>
-      <details><summary>What happens when an agent gets something wrong?</summary><p>It's caught at the approval step or in the log. We fix it and add it to the agent's test cases, so the same mistake can't come back unnoticed after a later change.</p></details>
-      <details><summary>How fast will we see results?</summary><p>A pilot goes live on real work in 2–3 weeks. Each month we report the numbers we agreed on at the start: hours saved, response time, tickets closed.</p></details>
-      <details><summary>Which AI do you use?</summary><p>We build on Anthropic's Claude models. Your data is used to do your work, not to train public models.</p></details>
+      <h2 data-t="63">Questions</h2>
+      <details><summary data-t="64">Can an AI agent really be trusted with customers?</summary><p data-t="65">Only with guardrails, which is how we build them. Agents can only use the tools we give them, they can't invent prices or policies, and anything that sends, pays, deletes or commits waits for a person's approval until the record shows it is safe. Every step is logged.</p></details>
+      <details><summary data-t="66">Do we have to change our software?</summary><p data-t="67">No. Agents work inside what you already use (email, CRM, calendar, accounting, spreadsheets), with the narrowest access possible: read-only first, with writes behind approval.</p></details>
+      <details><summary data-t="68">What happens when an agent gets something wrong?</summary><p data-t="69">It's caught at the approval step or in the log. We fix it and add it to the agent's test cases, so the same mistake can't come back unnoticed after a later change.</p></details>
+      <details><summary data-t="70">How fast will we see results?</summary><p data-t="71">A pilot goes live on real work in 2–3 weeks. Each month we report the numbers we agreed on at the start: hours saved, response time, tickets closed.</p></details>
+      <details><summary data-t="72">Which AI do you use?</summary><p data-t="73">We build on Anthropic's Claude models. Your data is used to do your work, not to train public models.</p></details>
     </div>
   </section>
 
   <section id="contact" class="final">
     <div class="wrap">
-      <h2>What does your team repeat every day?</h2>
-      <p class="sub">Tell us in one email. We'll reply with whether an agent can do it, how we'd build it, and what it would cost.</p>
-      <a class="btn" id="contact-btn" href="#">Email us about your workflow</a>
+      <h2 data-t="74">What does your team repeat every day?</h2>
+      <p data-t="75" class="sub">Tell us in one email. We'll reply with whether an agent can do it, how we'd build it, and what it would cost.</p>
+      <a data-t="76" class="btn" id="contact-btn" href="#">Email us about your workflow</a>
     </div>
   </section>
 </main>
@@ -231,39 +238,179 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Trillions. AI agents for companies.</span>
-    <span>Built with Claude</span>
+    <span data-t="77">Built with Claude</span>
   </div>
 </footer>
 
 <script>
   // Contact address: set this one value.
   const CONTACT_EMAIL = "hello@example.com";
-  const subject = encodeURIComponent("Automating a workflow at our company");
-  const body = encodeURIComponent("Our company does: \nThe job we repeat every day: \nTools we use: \n");
-  document.getElementById("contact-btn").href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // Demo replay: a real trace from the agents' offline demo (agents/examples/offline-demo.ts).
-  const trace = [
-    ["t-agent", "▶ front desk: New email from Sam: \"How much to replace our old AC with a heat pump?\""],
-    ["t-tool", "  → find_customer  sam@example.com   ✓ Sam Lee · AC from 2004"],
-    ["t-agent", "  ▶ estimator: Quote a heat pump for Sam, include removing the old AC"],
-    ["t-tool", "    → get_price  \"heat pump\"        ✓ 3-ton, installed · $8,900"],
-    ["t-tool", "    → get_price  \"old AC removal\"   ✓ $350"],
-    ["t-tool", "    → create_quote  2 items · $9,250"],
-    ["t-wait", "      ⏸ needs approval: quote is over the $2,000 limit"],
-    ["t-ok", "      ✅ approved by manager"],
-    ["t-ok", "  ■ estimator done: quote Q-1001, $9,250"],
-    ["t-tool", "  → send_email  to Sam · \"Your heat pump quote\""],
-    ["t-wait", "    ⏸ needs approval: every customer email, during the pilot"],
-    ["t-ok", "    ✅ approved by manager"],
-    ["t-ok", "■ front desk done"],
-    ["t-final", "\nReport: Sam asked for a heat pump price. Quote Q-1001 ($9,250) was approved and emailed. Rebate info included."],
-  ];
+  // Language: ?lang= → saved choice (shared with the app) → browser language.
+  const FR = [
+"Comment ça marche",
+"Démo",
+"Essayer en direct",
+"Tarifs",
+"FAQ",
+"Réserver un appel",
+"Agents IA pour les entreprises",
+"Les tâches répétitives de votre équipe, faites par des agents IA.",
+"Dites-nous quelle tâche votre équipe répète chaque jour. Nous construisons l'agent IA, ou toute une équipe d'agents, qui la fait avec vous : dans les outils que vous utilisez déjà, avec une personne qui valide tout ce qui est risqué. Vous payez des résultats, pas des heures.",
+"Réserver un appel découverte gratuit",
+"Voir une démo",
+"<b>En service en 2 à 3 semaines</b>Une tâche automatisée, sur du vrai travail",
+"<b>Un humain aux commandes</b>Les actions risquées attendent une validation",
+"<b>Chaque étape tracée</b>Voyez exactement ce que chaque agent a fait",
+"Nous commençons par la tâche qui prend le plus d'heures, et nous prouvons que ça marche sur vos vrais exemples avant toute mise en service.",
+"01 · Découvrir",
+"Trouver la tâche",
+"Un appel de 45 minutes : ce que vous faites, la tâche que votre équipe répète toute la journée, et ce qui ne doit jamais mal tourner. Nous récupérons vos derniers vrais exemples.",
+"02 · Construire",
+"Construire et tester les agents",
+"Nous connectons les agents à votre messagerie, CRM, agenda ou comptabilité, puis nous les testons sur vos vrais exemples jusqu'à ce qu'ils réussissent.",
+"03 · Exploiter",
+"Passer en service, en sécurité",
+"Les agents travaillent en conditions réelles pendant qu'une personne valide tout ce qui envoie, paie ou engage. Nous allégeons les validations seulement quand l'historique prouve que c'est sûr.",
+"Une équipe d'agents qui traite une vraie demande",
+"Exemple : une entreprise de climatisation. Un e-mail client arrive, et quatre agents se répartissent le travail comme le ferait un accueil.",
+"<b>Accueil</b> : lit chaque message, retrouve le client, répartit le travail et rédige la réponse",
+"<b>Planning</b> : réserve les visites dans les créneaux libres des techniciens",
+"<b>Devis</b> : chiffre les travaux uniquement à partir de la grille tarifaire officielle",
+"<b>Support</b> : répond aux questions à partir de la documentation de l'entreprise",
+"Règles fixées par cette entreprise : tout devis au-delà de 5 000 DH et chaque e-mail client nécessitent d'abord l'accord d'un responsable.",
+"↻ Rejouer",
+"Ce que nous automatisons",
+"Toute tâche répétitive, fondée sur des règles, qui submerge quelqu'un. Quelques exemples :",
+"Prospects entrants et prise de rendez-vous",
+"Devis et estimations",
+"Tickets du service client",
+"Retours et problèmes de commande",
+"Rappels de rendez-vous",
+"Dossiers d'assurance et de sinistres",
+"Réception de documents",
+"Relance des clients pour les pièces manquantes",
+"Traitement des factures",
+"Présélection et planification des candidats",
+"Commencez par une tâche. Étendez quand les chiffres le prouvent. Partout où le résultat se compte, vous payez au résultat.",
+"Pilote",
+"5 000 $ <small>mise en place</small>",
+"Un agent pour une tâche, en service en 2 à 3 semaines.",
+"Découverte et construction",
+"Testé sur vos vrais exemples",
+"Validation de chaque action risquée",
+"Équipe",
+"10 k$ – 25 k$ <small>mise en place</small>",
+"De deux à cinq agents qui collaborent sur un même processus.",
+"Réception → spécialistes → réponse",
+"Connecté à vos systèmes",
+"Historique complet de chaque action",
+"Exploitation",
+"À partir de 1 000 $ <small>/ mois</small>",
+"Ou un tarif au résultat : par ticket résolu, prospect qualifié, devis envoyé.",
+"Hébergement et supervision",
+"Rapport mensuel des résultats",
+"Corrections et améliorations",
+"Questions",
+"Peut-on vraiment confier des clients à un agent IA ?",
+"Seulement avec des garde-fous, et c'est ainsi que nous les construisons. Les agents n'utilisent que les outils que nous leur donnons, ne peuvent pas inventer de prix ni de règles, et tout ce qui envoie, paie, supprime ou engage attend la validation d'une personne tant que l'historique ne prouve pas que c'est sûr. Chaque étape est tracée.",
+"Faut-il changer nos logiciels ?",
+"Non. Les agents travaillent dans ce que vous utilisez déjà (messagerie, CRM, agenda, comptabilité, tableurs), avec l'accès le plus restreint possible : d'abord en lecture seule, et toute écriture soumise à validation.",
+"Que se passe-t-il quand un agent se trompe ?",
+"L'erreur est repérée à l'étape de validation ou dans l'historique. Nous la corrigeons et l'ajoutons aux cas de test de l'agent, pour qu'elle ne puisse pas revenir inaperçue après une modification.",
+"En combien de temps verrons-nous des résultats ?",
+"Un pilote passe en service sur du vrai travail en 2 à 3 semaines. Chaque mois, nous vous communiquons les chiffres convenus au départ : heures gagnées, délai de réponse, tickets traités.",
+"Quelle IA utilisez-vous ?",
+"Nous construisons sur les modèles Claude d'Anthropic. Vos données servent à faire votre travail, pas à entraîner des modèles publics.",
+"Que répète votre équipe chaque jour ?",
+"Dites-le-nous en un e-mail. Nous vous répondrons si un agent peut le faire, comment nous le construirions et ce que cela coûterait.",
+"Écrivez-nous au sujet de votre processus",
+"Construit avec Claude"
+];
+  const META = {
+    en: { title: document.title, desc: document.querySelector('meta[name="description"]').content,
+          subject: "Automating a workflow at our company",
+          body: "Our company does: \nThe job we repeat every day: \nTools we use: \n" },
+    fr: { title: "Trillions — Des agents IA qui font le travail répétitif de votre équipe",
+          desc: "Nous construisons des agents IA et des équipes d'agents pour les entreprises. Ils travaillent dans vos outils, une personne valide tout ce qui est risqué, et vous payez des résultats.",
+          subject: "Automatiser un processus dans notre entreprise",
+          body: "Notre entreprise fait : \nLa tâche que nous répétons chaque jour : \nOutils utilisés : \n" },
+  };
+  const EN = {};
+  document.querySelectorAll("[data-t]").forEach((el) => { EN[el.dataset.t] = el.innerHTML; });
+  const pick = (v) => (v === "fr" || v === "en" ? v : null);
+  let lang = pick(new URLSearchParams(location.search).get("lang")) ||
+    pick(localStorage.getItem("trillions-lang")) ||
+    ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en");
+
+  // Demo replay: a real trace from the agents' offline demo, in each language.
+  const TRACES = {
+    en: [
+      ["t-agent", "▶ front desk: New email from Sam: \"How much to replace our old AC with a heat pump?\""],
+      ["t-tool", "  → find_customer  sam@example.com   ✓ Sam Lee · AC from 2004"],
+      ["t-agent", "  ▶ estimator: Quote a heat pump for Sam, include removing the old AC"],
+      ["t-tool", "    → get_price  \"heat pump\"        ✓ 3-ton, installed · $8,900"],
+      ["t-tool", "    → get_price  \"old AC removal\"   ✓ $350"],
+      ["t-tool", "    → create_quote  2 items · $9,250"],
+      ["t-wait", "      ⏸ needs approval: quote is over the $2,000 limit"],
+      ["t-ok", "      ✅ approved by manager"],
+      ["t-ok", "  ■ estimator done: quote Q-1001, $9,250"],
+      ["t-tool", "  → send_email  to Sam · \"Your heat pump quote\""],
+      ["t-wait", "    ⏸ needs approval: every customer email, during the pilot"],
+      ["t-ok", "    ✅ approved by manager"],
+      ["t-ok", "■ front desk done"],
+      ["t-final", "\nReport: Sam asked for a heat pump price. Quote Q-1001 ($9,250) was approved and emailed. Rebate info included."],
+    ],
+    fr: [
+      ["t-agent", "▶ accueil : Nouvel e-mail de Karim : « Combien pour remplacer notre vieille clim par une pompe à chaleur ? »"],
+      ["t-tool", "  → find_customer  karim@example.com   ✓ Karim Alaoui · clim de 2008"],
+      ["t-agent", "  ▶ devis : Chiffrer une pompe à chaleur pour Karim, avec la dépose de l'ancienne clim"],
+      ["t-tool", "    → get_price  « pompe à chaleur »   ✓ 18 000 BTU, posée · 14 500 DH"],
+      ["t-tool", "    → get_price  « dépose »            ✓ 500 DH"],
+      ["t-tool", "    → create_quote  2 lignes · 15 000 DH"],
+      ["t-wait", "      ⏸ validation requise : devis au-delà de la limite de 5 000 DH"],
+      ["t-ok", "      ✅ validé par le responsable"],
+      ["t-ok", "  ■ devis terminé : devis Q-1001, 15 000 DH"],
+      ["t-tool", "  → send_email  à Karim · « Votre devis pompe à chaleur »"],
+      ["t-wait", "    ⏸ validation requise : chaque e-mail client, pendant le pilote"],
+      ["t-ok", "    ✅ validé par le responsable"],
+      ["t-ok", "■ accueil terminé"],
+      ["t-final", "\nRapport : Karim a demandé le prix d'une pompe à chaleur. Le devis Q-1001 (15 000 DH) a été validé et envoyé par e-mail."],
+    ],
+  };
+  let trace = TRACES[lang];
+
+  function applyLang(next, replay) {
+    lang = next;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach((el) => {
+      el.innerHTML = lang === "fr" ? FR[el.dataset.t] : EN[el.dataset.t];
+    });
+    document.querySelectorAll("#langBtn [data-l]").forEach((el) => el.classList.toggle("on", el.dataset.l === lang));
+    const m = META[lang];
+    document.title = m.title;
+    document.querySelector('meta[name="description"]').content = m.desc;
+    document.getElementById("contact-btn").href =
+      `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+    document.getElementById("appLink").href = "app/?lang=" + lang;
+    document.getElementById("term").setAttribute("aria-label", lang === "fr" ? "Activité des agents" : "Agent activity");
+    document.querySelector("[data-lead]").textContent = lang === "fr" ? "chef" : "lead";
+    trace = TRACES[lang];
+    if (replay && played) play();
+  }
+  let played = false;
+  document.getElementById("langBtn").addEventListener("click", () => {
+    const next = lang === "fr" ? "en" : "fr";
+    localStorage.setItem("trillions-lang", next);
+    const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u);
+    applyLang(next, true);
+  });
   const term = document.getElementById("term");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let timers = [];
   function play() {
+    played = true;
     timers.forEach(clearTimeout); timers = [];
     term.querySelectorAll(".line").forEach((n) => n.remove());
     trace.forEach(([cls, text], i) => {
@@ -279,6 +426,7 @@
     if (entries.some((e) => e.isIntersecting)) { play(); io.disconnect(); }
   }, { threshold: 0.3 });
   io.observe(term);
+  applyLang(lang, false);
 </script>
 </body>
 </html>
