@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Desk · Trillions</title>
+<meta name="description" content="Run a company's AI agent team in your browser: inbox, agents, approvals, outbox. Uses Chrome's on-device AI; no account or API key.">
+<style>
+  :root {
+    --ink: #14161a; --muted: #5b6270; --line: #e4e6ea; --bg: #fbfaf8; --card: #fff;
+    --accent: #1f5eff; --ok: #12805c; --warn: #b7791f; --bad: #c2362b;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+  .brand { font-weight: 700; letter-spacing: -.02em; font-size: 17px; color: var(--ink); text-decoration: none; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .client { color: var(--muted); }
+  .spacer { flex: 1; }
+  select, input, textarea, button { font: inherit; }
+  select, input, textarea { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; color: var(--ink); }
+  textarea { width: 100%; resize: vertical; }
+  button { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 8px 12px; cursor: pointer; font-weight: 600; transition: background .15s, transform .1s; }
+  button:hover { background: #f3f4f6; }
+  button:active { transform: translateY(1px); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { background: #1a50db; }
+  button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  button.bad { color: var(--bad); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .pill { font-family: var(--mono); font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #f1f2f4; color: var(--muted); white-space: nowrap; }
+  .pill.ok { background: #e6f4ee; color: var(--ok); }
+  .pill.warn { background: #fdf3e3; color: var(--warn); }
+  main { display: grid; grid-template-columns: 320px minmax(0, 1fr) 360px; gap: 16px; padding: 16px 24px 40px; align-items: start; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  section.panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  section.panel + section.panel { margin-top: 16px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  h2 .count { background: var(--accent); color: #fff; border-radius: 999px; padding: 0 7px; font-size: 11px; }
+  .empty { color: var(--muted); font-size: 13px; }
+  .msg { padding: 10px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
+  .msg:hover { border-color: #c9ccd3; }
+  .msg.sel { border-color: var(--accent); box-shadow: 0 0 0 2px #e3eaff; }
+  .msg .from { font-weight: 600; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+  .msg .text { color: var(--muted); font-size: 13px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .stack > * + * { margin-top: 8px; }
+  .samples { display: flex; flex-wrap: wrap; gap: 6px; }
+  .samples button { font-weight: 500; font-size: 12px; padding: 4px 8px; }
+  .trace { font-family: var(--mono); font-size: 12.5px; line-height: 1.65; }
+  .ev { padding: 3px 0; white-space: pre-wrap; word-break: break-word; }
+  .ev .who { color: var(--accent); font-weight: 600; }
+  .ev.result { color: var(--muted); }
+  .ev.approval { color: var(--warn); }
+  .ev.decision.no { color: var(--bad); }
+  .ev.decision.yes, .ev.finish { color: var(--ok); }
+  .ev.error { color: var(--bad); }
+  .appr { border: 1px solid #f0d9b0; background: #fffaf0; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .appr .why { color: var(--warn); font-weight: 600; margin-bottom: 6px; }
+  .appr pre, .mail pre { white-space: pre-wrap; font-family: var(--sans); font-size: 13px; margin: 6px 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; max-height: 220px; overflow: auto; }
+  .appr textarea { font-size: 13px; }
+  .mail { border-bottom: 1px dashed var(--line); padding: 8px 0; }
+  .mail .sub { font-weight: 600; }
+  .muted { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 5px 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
+  td:last-child { text-align: right; }
+  .banner { margin: 16px 24px 0; padding: 12px 16px; border-radius: 12px; background: #eef2ff; color: #213a8f; font-size: 13.5px; display: none; }
+  .banner.show { display: block; }
+  .banner b { color: #14256b; }
+  dialog { border: 1px solid var(--line); border-radius: 14px; padding: 20px; width: min(860px, 94vw); }
+  dialog::backdrop { background: rgba(15,17,21,.35); }
+  dialog textarea { font-family: var(--mono); font-size: 12px; height: 60vh; }
+  .err { color: var(--bad); font-size: 13px; min-height: 1em; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Trillions <span>/ Agent Desk</span></a>
+  <span class="client" id="clientName"></span>
+  <span class="spacer"></span>
+  <span class="pill" id="modelStatus">checking AI…</span>
+  <select id="modelSelect" aria-label="Model">
+    <option value="chrome">Chrome AI (on this device)</option>
+    <option value="demo">Demo (scripted replies)</option>
+  </select>
+  <button id="downloadBtn" hidden>Turn on Chrome AI</button>
+  <button id="settingsBtn">Company data</button>
+</header>
+
+<div class="banner" id="banner"></div>
+
+<main>
+  <div>
+    <section class="panel stack">
+      <h2>New customer message</h2>
+      <input id="from" placeholder="Customer email" value="dana@example.com" autocomplete="off">
+      <textarea id="text" rows="4" placeholder="Paste the customer's email or form message"></textarea>
+      <div class="samples" aria-label="Samples">
+        <button data-from="dana@example.com" data-text="Our furnace died last night and it's 28 degrees out. Kids are freezing. Help!">No heat</button>
+        <button data-from="sam@example.com" data-text="How much to replace our old AC with a heat pump?">Heat pump price</button>
+        <button data-from="dana@example.com" data-text="How often should I change my furnace filter?">Filter question</button>
+      </div>
+      <div class="row"><button class="primary" id="sendBtn">Hand to agents</button><span class="muted" id="queueNote"></span></div>
+    </section>
+    <section class="panel">
+      <h2>Inbox</h2>
+      <div id="inbox"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>What the agents did <span class="muted" id="traceTitle" style="text-transform:none;letter-spacing:0"></span></h2>
+    <div class="trace" id="trace"><p class="empty">Hand a customer message to the agents, or pick one from the inbox.</p></div>
+  </section>
+
+  <div>
+    <section class="panel">
+      <h2>Needs your approval <span class="count" id="apprCount" hidden></span></h2>
+      <div id="approvals"><p class="empty">Nothing waiting. Emails and big quotes stop here before anything happens.</p></div>
+    </section>
+    <section class="panel">
+      <h2>Outbox</h2>
+      <div id="outbox"></div>
+    </section>
+    <section class="panel">
+      <h2>Calendar</h2>
+      <div id="calendar"></div>
+    </section>
+    <section class="panel">
+      <h2>Quotes</h2>
+      <div id="quotes"></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="settings">
+  <h2 style="margin-bottom:6px">Company data</h2>
+  <p class="muted" style="margin-top:0">Everything the agents know: the company, its rules, customers, calendar, price list and help articles. Edit it for your company. It stays in this browser.</p>
+  <textarea id="dataJson" spellcheck="false"></textarea>
+  <p class="err" id="dataErr"></p>
+  <div class="row">
+    <button class="primary" id="saveData">Save</button>
+    <button id="exportData">Download backup</button>
+    <label class="row" style="gap:6px"><button id="importBtn" type="button">Load backup</button><input type="file" id="importFile" accept="application/json" hidden></label>
+    <span class="spacer"></span>
+    <button class="bad" id="resetData">Reset to sample company</button>
+    <button id="closeSettings">Close</button>
+  </div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
